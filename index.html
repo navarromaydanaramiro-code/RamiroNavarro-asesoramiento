@@ -8,10 +8,16 @@
   <style>
     * { box-sizing: border-box; }
     :root { --glass: rgba(255,255,255,.14); --line: rgba(255,255,255,.22); }
+
     body {
-      margin: 0; min-height: 100vh; padding: 22px 16px;
+      margin: 0;
+      min-height: 100vh;
+      padding: 22px 16px;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: white; display: flex; justify-content: center; align-items: center;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
       background:
         radial-gradient(ellipse at 12% 16%, rgba(247,190,126,.85), transparent 34%),
         radial-gradient(ellipse at 88% 22%, rgba(123,155,204,.9), transparent 38%),
@@ -19,28 +25,172 @@
         linear-gradient(145deg,#776a60,#414f61 55%,#253b3a);
       background-attachment: fixed;
     }
-    body::before { content:""; position:fixed; inset:0; background:rgba(14,20,33,.18); backdrop-filter:blur(30px); -webkit-backdrop-filter:blur(30px); }
-    .page { position:relative; width:100%; max-width:440px; min-height:min(900px, calc(100vh - 44px)); display:flex; flex-direction:column; }
-    .header { text-align:center; padding:28px 20px 24px; margin:10px 0 27px; border:1px solid var(--line); border-radius:30px; background:rgba(255,255,255,.18); box-shadow:0 14px 38px rgba(0,0,0,.16); backdrop-filter:blur(18px); }
-    .brand { margin:0 0 8px; color:rgba(255,255,255,.82); font-size:12px; font-weight:750; letter-spacing:1.8px; text-transform:uppercase; }
-    h1 { margin:0; font-size:clamp(30px,8vw,39px); line-height:1.08; letter-spacing:-1px; }
-    .intro { max-width:290px; margin:12px auto 0; color:rgba(255,255,255,.88); font-size:15px; line-height:1.45; }
-    h2 { margin:0 0 15px 5px; font-size:16px; letter-spacing:.2px; }
-    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px 13px; }
-    .service { display:flex; flex-direction:column; align-items:center; text-align:center; color:white; text-decoration:none; transition:transform .18s ease; }
-    .service:hover,.service:focus-visible { transform:translateY(-4px); outline:none; }
-    .icon { width:min(100%,154px); aspect-ratio:1; display:grid; place-items:center; margin-bottom:10px; border:1px solid rgba(255,255,255,.34); border-radius:30px; background:var(--glass); box-shadow:0 9px 24px rgba(0,0,0,.15); backdrop-filter:blur(16px); font-size:52px; }
-    .name { font-size:15px; font-weight:750; text-shadow:0 2px 7px rgba(0,0,0,.35); }
-    .desc { max-width:170px; margin-top:4px; color:rgba(255,255,255,.85); font-size:12px; line-height:1.35; text-shadow:0 1px 5px rgba(0,0,0,.3); }
-    .bottom { margin-top:auto; padding-top:30px; }
-    .contact { display:flex; gap:10px; padding:12px; border:1px solid var(--line); border-radius:24px; background:rgba(255,255,255,.17); backdrop-filter:blur(16px); }
-    .btn { min-height:48px; flex:1; display:flex; align-items:center; justify-content:center; padding:10px 12px; border-radius:16px; border:1px solid rgba(255,255,255,.24); background:rgba(255,255,255,.12); color:white; text-decoration:none; font-weight:700; font-size:13px; text-align:center; }
-    .btn.primary { background:#167b61; border-color:rgba(255,255,255,.25); }
-    .btn:hover { filter:brightness(1.12); }
-    .foot { margin:12px 0 0; text-align:center; color:rgba(255,255,255,.75); font-size:11px; }
-    @media(max-width:360px) { body{padding:14px 12px}.icon{border-radius:24px;font-size:44px}.grid{gap:15px 10px}.header{padding:24px 15px} }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgba(14,20,33,.18);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+    }
+
+    .page {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      min-height: min(900px, calc(100vh - 44px));
+      display: flex;
+      flex-direction: column;
+    }
+
+    .header {
+      text-align: center;
+      padding: 28px 20px 24px;
+      margin: 10px 0 27px;
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      background: rgba(255,255,255,.18);
+      box-shadow: 0 14px 38px rgba(0,0,0,.16);
+      backdrop-filter: blur(18px);
+    }
+
+    .brand {
+      margin: 0 0 8px;
+      color: rgba(255,255,255,.82);
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(30px,8vw,39px);
+      line-height: 1.08;
+      letter-spacing: -1px;
+    }
+
+    .intro {
+      max-width: 290px;
+      margin: 12px auto 0;
+      color: rgba(255,255,255,.88);
+      font-size: 15px;
+      line-height: 1.45;
+    }
+
+    h2 {
+      margin: 0 0 15px 5px;
+      font-size: 16px;
+      letter-spacing: .2px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2,minmax(0,1fr));
+      gap: 18px 13px;
+    }
+
+    .service {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      color: white;
+      text-decoration: none;
+      transition: transform .18s ease;
+    }
+
+    .service:hover,
+    .service:focus-visible {
+      transform: translateY(-4px);
+      outline: none;
+    }
+
+    .icon {
+      width: min(100%,154px);
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      margin-bottom: 10px;
+      border: 1px solid rgba(255,255,255,.34);
+      border-radius: 30px;
+      background: var(--glass);
+      box-shadow: 0 9px 24px rgba(0,0,0,.15);
+      backdrop-filter: blur(16px);
+      font-size: 52px;
+    }
+
+    .name {
+      font-size: 15px;
+      font-weight: 750;
+      text-shadow: 0 2px 7px rgba(0,0,0,.35);
+    }
+
+    .desc {
+      max-width: 170px;
+      margin-top: 4px;
+      color: rgba(255,255,255,.85);
+      font-size: 12px;
+      line-height: 1.35;
+      text-shadow: 0 1px 5px rgba(0,0,0,.3);
+    }
+
+    .bottom {
+      margin-top: auto;
+      padding-top: 30px;
+    }
+
+    .contact {
+      display: flex;
+      gap: 10px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: rgba(255,255,255,.17);
+      backdrop-filter: blur(16px);
+    }
+
+    .btn {
+      min-height: 48px;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 12px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.24);
+      background: rgba(255,255,255,.12);
+      color: white;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .btn.primary {
+      background: #167b61;
+      border-color: rgba(255,255,255,.25);
+    }
+
+    .btn:hover { filter: brightness(1.12); }
+
+    .foot {
+      margin: 12px 0 0;
+      text-align: center;
+      color: rgba(255,255,255,.75);
+      font-size: 11px;
+    }
+
+    @media(max-width:360px) {
+      body { padding: 14px 12px; }
+      .icon { border-radius: 24px; font-size: 44px; }
+      .grid { gap: 15px 10px; }
+      .header { padding: 24px 15px; }
+    }
   </style>
 </head>
+
 <body>
   <main class="page">
     <header class="header">
@@ -51,26 +201,39 @@
 
     <section aria-label="Servicios">
       <h2>Servicios</h2>
+
       <div class="grid">
-        <a class="service" href="https://wa.me/542284563355?text=Hola%2C%20quiero%20consultar%20por%20un%20pr%C3%A9stamo." target="_blank" rel="noopener noreferrer">
+        <a class="service"
+           href="https://wa.me/542284563355?text=Hola%2C%20quiero%20consultar%20por%20un%20pr%C3%A9stamo."
+           target="_blank"
+           rel="noopener noreferrer">
           <span class="icon" aria-hidden="true">💰</span>
           <span class="name">Préstamos</span>
           <span class="desc">Consultá y recibí asesoramiento</span>
         </a>
 
-        <a class="service" href="https://institutodelcentro.com.ar/" target="_blank" rel="noopener noreferrer">
+        <a class="service"
+           href="https://institutodelcentro.com.ar/"
+           target="_blank"
+           rel="noopener noreferrer">
           <span class="icon" aria-hidden="true">🎓</span>
           <span class="name">Capacitaciones</span>
           <span class="desc">Conocé las propuestas del Instituto</span>
         </a>
 
-        <a class="service" href="https://wa.me/542284563355?text=Hola%2C%20quiero%20hacer%20una%20consulta%20sobre%20viajes." target="_blank" rel="noopener noreferrer">
+        <a class="service"
+           href="https://navarromaydanaramiro-code.github.io/Viajes-rumbo/"
+           target="_blank"
+           rel="noopener noreferrer">
           <span class="icon" aria-hidden="true">✈️</span>
           <span class="name">Viajes</span>
           <span class="desc">Consultá por opciones y destinos</span>
         </a>
 
-        <a class="service" href="https://wa.me/542284563355?text=Hola%2C%20quiero%20hacer%20una%20consulta." target="_blank" rel="noopener noreferrer">
+        <a class="service"
+           href="https://wa.me/542284563355?text=Hola%2C%20quiero%20hacer%20una%20consulta."
+           target="_blank"
+           rel="noopener noreferrer">
           <span class="icon" aria-hidden="true">💬</span>
           <span class="name">Otras consultas</span>
           <span class="desc">Escribime y vemos cómo ayudarte</span>
@@ -80,8 +243,12 @@
 
     <footer class="bottom">
       <div class="contact">
-        <a class="btn primary" href="https://wa.me/542284563355?text=Hola%2C%20quiero%20hacer%20una%20consulta." target="_blank" rel="noopener noreferrer">💬 Escribime por WhatsApp</a>
-        <a class="btn" href="https://institutodelcentro.com.ar" target="_blank" rel="noopener noreferrer">Ver instituto</a>
+        <a class="btn primary"
+           href="https://wa.me/542284563355?text=Hola%2C%20quiero%20hacer%20una%20consulta."
+           target="_blank"
+           rel="noopener noreferrer">
+          💬 Escribime por WhatsApp
+        </a>
       </div>
       <p class="foot">Ramiro Navarro · Asesoramiento personalizado</p>
     </footer>
