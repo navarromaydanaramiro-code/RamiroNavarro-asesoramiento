@@ -136,6 +136,58 @@
       text-shadow: 0 1px 5px rgba(0,0,0,.3);
     }
 
+    .courses {
+      margin-top: 30px;
+    }
+
+    .course-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 160px;
+      padding: 18px 12px;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,.34);
+      border-radius: 24px;
+      background: var(--glass);
+      box-shadow: 0 9px 24px rgba(0,0,0,.15);
+      backdrop-filter: blur(16px);
+    }
+
+    .course-icon {
+      margin-bottom: 8px;
+      font-size: 34px;
+    }
+
+    .course-card .name {
+      min-height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .course-button {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 9px 18px;
+      border: 1px solid rgba(255,255,255,.5);
+      border-radius: 999px;
+      background: rgba(255,255,255,.22);
+      color: white;
+      font-size: 13px;
+      font-weight: 750;
+      text-decoration: none;
+      transition: background .18s ease, transform .18s ease;
+    }
+
+    .course-button:hover,
+    .course-button:focus-visible {
+      background: rgba(255,255,255,.35);
+      transform: translateY(-2px);
+      outline: 2px solid white;
+      outline-offset: 2px;
+    }
+
     .bottom {
       margin-top: auto;
       padding-top: 30px;
@@ -153,6 +205,7 @@
       .icon { border-radius: 24px; font-size: 44px; }
       .grid { gap: 15px 10px; }
       .header { padding: 24px 15px; }
+      .course-card { padding: 16px 9px; }
     }
   </style>
 </head>
@@ -231,6 +284,34 @@
           <span class="name">Otras consultas</span>
           <span class="desc">Escribime y vemos cómo ayudarte</span>
         </a>
+      </div>
+    </section>
+
+    <section class="courses" aria-label="Cursos disponibles">
+      <h2>Cursos disponibles</h2>
+
+      <div class="grid">
+        <article class="course-card">
+          <span class="course-icon" aria-hidden="true">🍽️</span>
+          <span class="name">Manipulación de alimentos</span>
+          <a class="course-button"
+             href="http://app.classesup.com/academia/del-centro-cursos-y-talleres/curso/copia-de-manipulacion-segura-de-alimentos"
+             target="_blank"
+             rel="noopener noreferrer">
+            Consulta
+          </a>
+        </article>
+
+        <article class="course-card">
+          <span class="course-icon" aria-hidden="true">🧭</span>
+          <span class="name">Asistente turístico</span>
+          <a class="course-button"
+             href="http://app.classesup.com/academia/del-centro-cursos-y-talleres/curso/asistente-turistico"
+             target="_blank"
+             rel="noopener noreferrer">
+            Consulta
+          </a>
+        </article>
       </div>
     </section>
 
